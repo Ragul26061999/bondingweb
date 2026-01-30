@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a; /* Black text */
+  --primary: #2563eb; /* Professional Blue */
+  --secondary: #f8fafc; /* Light gray background */
+  --accent: #3b82f6; /* Bright Blue Accent */
+  --gradient-primary: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); /* Blue gradients */
+  --gradient-secondary: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%); /* Light Blue to Blue */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --font-heading: var(--font-inter);
+  --font-body: var(--font-open-sans);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1a1a2e; /* Deep Navy Blue background */
+    --foreground: #f8fafc; /* Clean White text */
+    --secondary: #2d2d44; /* Slightly lighter navy for contrast */
+    --primary: #6c5ce7; /* Primary Purple */
+    --accent: #4834d4; /* Deep Blue Accent */
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Project cards scrolling animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+/* Hover pause animation */
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* ClueHost-inspired utility classes */
+.bg-gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.bg-gradient-secondary {
+  background: var(--gradient-secondary);
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.border-primary {
+  border-color: var(--primary);
+}
+
+.border-accent {
+  border-color: var(--accent);
+}
+
+.shadow-primary {
+  box-shadow: 0 0 25px rgba(108, 92, 231, 0.3);
+}
+
+.shadow-accent {
+  box-shadow: 0 0 25px rgba(72, 52, 212, 0.3);
+}
+
+.hover-shadow-primary:hover {
+  box-shadow: 0 0 30px rgba(108, 92, 231, 0.5);
+}
+
+.hover-shadow-accent:hover {
+  box-shadow: 0 0 30px rgba(72, 52, 212, 0.5);
+}
