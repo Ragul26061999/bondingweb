@@ -205,7 +205,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <div className="text-gray-500 text-sm font-medium mb-1">Email</div>
-                      <div className="text-gray-900 font-semibold text-lg">hello@bondingweb.com</div>
+                      <div className="text-gray-900 font-semibold text-lg">hello@timeperpro.com</div>
                     </div>
                   </motion.div>
                   

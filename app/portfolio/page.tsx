@@ -8,7 +8,7 @@ export default function PortfolioPage() {
       name: "FinTech Dashboard Redesign",
       industry: "Finance / Banking",
       challenge: "[Client] needed to process thousands of transactions in real-time without latency.",
-      solution: "Bonding Web architected a microservices backend using Node.js and a real-time React frontend.",
+      solution: "Timeperpro architected a microservices backend using Node.js and a real-time React frontend.",
       result: "40% increase in processing speed and improved user retention.",
       image: "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=800&h=600&fit=crop&crop=entropy&auto=format"
     },

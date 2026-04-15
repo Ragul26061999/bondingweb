@@ -36,7 +36,7 @@ export default function NavigationBar() {
             <Link href="/" className="flex items-center">
               <img 
                 src="/BWlog.png" 
-                alt="Bonding Web"
+                alt="Timeperpro"
                 className="h-24 w-20 mr-2"
               />
             </Link>

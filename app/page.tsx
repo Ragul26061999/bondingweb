@@ -2,37 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import TimeBackground from '../components/TimeBackground';
+import HeroScrollSequence from '../components/HeroScrollSequence';
 
 export default function Home() {
-  const [currentDevice, setCurrentDevice] = useState(0);
   const [currentCard, setCurrentCard] = useState(0);
-  
-  const devices = [
-    { 
-      name: "Mobile", 
-      image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=1000&fit=crop&crop=center&auto=format",
-      width: "w-40", 
-      height: "h-64" 
-    },
-    { 
-      name: "Tablet", 
-      image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1000&h=750&fit=crop&crop=center&auto=format",
-      width: "w-56", 
-      height: "h-64" 
-    },
-    { 
-      name: "Laptop", 
-      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=700&fit=crop&crop=center&auto=format",
-      width: "w-72", 
-      height: "h-48" 
-    },
-    { 
-      name: "Desktop", 
-      image: "https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=1400&h=800&fit=crop&crop=center&auto=format",
-      width: "w-96", 
-      height: "h-56" 
-    }
-  ];
 
   const whyChooseCards = [
     {
@@ -88,13 +62,6 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const deviceInterval = setInterval(() => {
-      setCurrentDevice((prev) => (prev + 1) % devices.length);
-    }, 2000);
-    return () => clearInterval(deviceInterval);
-  }, []);
-
-  useEffect(() => {
     const cardInterval = setInterval(() => {
       setCurrentCard((prev) => (prev + 1) % whyChooseCards.length);
     }, 4000); // Auto-advance every 4 seconds
@@ -111,156 +78,17 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 overflow-hidden pt-16">
-      {/* Hero Section */}
-      <motion.section 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="relative pt-12 pb-32 px-4 sm:px-6 lg:px-8"
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left Content */}
-            <motion.div 
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                <span className="block">We Build Software</span>
-                <span className="block bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">
-                  That Connects
-                </span>
-              </h1>
-              
-              <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
-                Bonding Web transforms complex challenges into seamless digital experiences. 
-                Your partner in scalable web, mobile, and cloud solutions.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 mb-12">
-                <motion.button
-                  whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(37, 99, 235, 0.3)" }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transition-all duration-300"
-                >
-                  Start Your Project
-                </motion.button>
-                
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300"
-                >
-                  View Our Portfolio
-                </motion.button>
-              </div>
-
-              {/* Stats Section */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {[
-                  { number: "50+", label: "Projects Completed" },
-                  { number: "100%", label: "Client Satisfaction" },
-                  { number: "5+", label: "Years Experience" },
-                  { number: "24/7", label: "Support Available" }
-                ].map((stat, index) => (
-                  <div key={index} className="text-center">
-                    <div className="text-2xl md:text-3xl font-bold text-blue-600 mb-1">{stat.number}</div>
-                    <div className="text-sm text-gray-600">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Right Device Showcase */}
-            <motion.div 
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex justify-center items-center"
-            >
-              <div className="relative">
-                {/* Device Display */}
-                <motion.div
-                  key={currentDevice}
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="flex flex-col items-center"
-                >
-                  <motion.div
-                    animate={{ 
-                      scale: [1, 1.1, 1],
-                      rotate: [0, 2, -2, 0]
-                    }}
-                    transition={{ 
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                    className={`${devices[currentDevice].width} ${devices[currentDevice].height} rounded-2xl shadow-2xl overflow-hidden border-4 border-white`}
-                  >
-                    <img 
-                      src={devices[currentDevice].image}
-                      alt={devices[currentDevice].name}
-                      className="w-full h-full object-cover"
-                    />
-                  </motion.div>
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                    className="mt-4 text-lg font-semibold text-gray-700"
-                  >
-                    {devices[currentDevice].name}
-                  </motion.p>
-                </motion.div>
-
-                {/* Floating Elements */}
-                <motion.div
-                  animate={{ 
-                    y: [0, -10, 0],
-                    rotate: [0, 5, -5, 0]
-                  }}
-                  transition={{ 
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 0.5
-                  }}
-                  className="absolute -top-8 -right-8 w-16 h-16 bg-blue-200 rounded-full flex items-center justify-center text-2xl"
-                >
-                  ⚡
-                </motion.div>
-                
-                <motion.div
-                  animate={{ 
-                    y: [0, 10, 0],
-                    rotate: [0, -5, 5, 0]
-                  }}
-                  transition={{ 
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 1
-                  }}
-                  className="absolute -bottom-1 -left-8 w-12 h-12 bg-indigo-200 rounded-full flex items-center justify-center text-xl"
-                >
-                  🚀
-                </motion.div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </motion.section>
+    <div className="relative min-h-screen text-gray-900">
+      <TimeBackground />
+      
+      <HeroScrollSequence />
 
       {/* Trust Strip */}
       <motion.section 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.5 }}
-        className="py-8 bg-gray-50 border-y border-blue-200"
+        className="py-8 bg-gray-50/60 backdrop-blur-sm border-y border-blue-200/50"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-6">
@@ -292,7 +120,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold text-center mb-16"
           >
-            Why Choose <span className="bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">Bonding Web</span>?
+            Why Choose <span className="bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">Timeperpro</span>?
           </motion.h2>
 
           {/* Carousel Container */}
@@ -413,7 +241,7 @@ export default function Home() {
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
         viewport={{ once: true }}
-        className="py-20 bg-white overflow-hidden"
+        className="py-20 bg-white/40 backdrop-blur-[2px] overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.h2 
@@ -595,7 +423,7 @@ export default function Home() {
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
-        className="py-20 bg-gray-50"
+        className="py-20 bg-gray-50/40 backdrop-blur-[2px]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.h2 

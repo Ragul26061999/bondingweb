@@ -74,7 +74,7 @@ export default function AboutPage() {
           >
             <motion.div variants={item}>
               <p className="text-xl text-gray-600 leading-relaxed">
-                "At Bonding Web, our name says it all. We believe the strongest software is built on the strongest connections—between technologies, between systems, and most importantly, between people."
+                "At Timeperpro, our name says it all. We believe the strongest software is built on the strongest connections—between technologies, between systems, and most importantly, between people."
               </p>
             </motion.div>
             
@@ -155,7 +155,7 @@ export default function AboutPage() {
               Meet Our <span className="bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">Team</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              The talented individuals behind Bonding Web who bring your visions to life
+              The talented individuals behind Timeperpro who bring your visions to life
             </p>
           </div>
 

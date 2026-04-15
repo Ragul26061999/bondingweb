@@ -13,7 +13,7 @@ export default function Footer() {
             <div className="flex items-center mb-4">
               <img 
                 src="/0.jpg" 
-                alt="Bonding Web"
+                alt="Timeperpro"
                 className="h-28 w-auto"
               />
             </div>
@@ -50,7 +50,7 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center">
                 <span className="text-blue-200 mr-3">📧</span>
-                <span className="text-blue-100">hello@bondingweb.com</span>
+                <span className="text-blue-100">hello@timeperpro.com</span>
               </div>
               <div className="flex items-center">
                 <span className="text-blue-200 mr-3">📞</span>
@@ -66,7 +66,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-blue-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-blue-100"> 2024 Bonding Web. All rights reserved.</p>
+          <p className="text-blue-100"> 2024 Timeperpro. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="text-blue-100 hover:text-white text-sm transition-colors">Privacy Policy</a>
             <a href="#" className="text-blue-100 hover:text-white text-sm transition-colors">Terms of Service</a>

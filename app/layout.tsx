@@ -17,8 +17,8 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Bonding Web | We Build Software That Connects",
-  description: "Bonding Web transforms complex challenges into seamless digital experiences. Your partner in scalable web, mobile, and cloud solutions.",
+  title: "Timeperpro | We Build Software That Connects",
+  description: "Timeperpro transforms complex challenges into seamless digital experiences. Your partner in scalable web, mobile, and cloud solutions.",
 };
 
 export default function RootLayout({
